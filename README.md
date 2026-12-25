@@ -1,10 +1,10 @@
 # So you want to make a Jellyfin plugin
 
-Awesome! This guide is for you. Jellyfin plugins are written using the dotnet standard framework. What that means is you can write them in any language that implements the CLI or the DLI and can compile to net8.0. The examples on this page are in C# because that is what most of Jellyfin is written in, but F#, Visual Basic, and IronPython should all be compatible once compiled.
+Awesome! This guide is for you. Jellyfin plugins are written using the dotnet standard framework. What that means is you can write them in any language that implements the CLI or the DLI and can compile to net11.0. The examples on this page are in C# because that is what most of Jellyfin is written in, but F#, Visual Basic, and IronPython should all be compatible once compiled.
 
 ## 0. Things you need to get started
 
-- [Dotnet SDK 9.0](https://dotnet.microsoft.com/en-us/download/dotnet)
+- [Dotnet SDK 11.0](https://dotnet.microsoft.com/en-us/download/dotnet)
 
 - An editor of your choice. Some free choices are:
 
@@ -39,7 +39,7 @@ If you'd rather start from scratch keep going on to step one. This assumes no sp
 Make a new dotnet standard project with the following command, it will make a directory for itself.
 
 ```shell
-dotnet new classlib -f net9.0 -n MyJellyfinPlugin
+dotnet new classlib -f net11.0 -n MyJellyfinPlugin
 ```
 
 Now add the Jellyfin shared libraries.
@@ -267,7 +267,7 @@ This example expects you to clone `jellyfin`, `jellyfin-web` and `jellyfin-plugi
                 "name": "Launch",
                 "request": "launch",
                 "preLaunchTask": "build-and-copy",
-                "program": "${config:jellyfinDir}/bin/Debug/net8.0/jellyfin.dll",
+                "program": "${config:jellyfinDir}/bin/Debug/net11.0/jellyfin.dll",
                 "args": [
                 //"--nowebclient"
                 "--webdir",
@@ -336,7 +336,7 @@ This example expects you to clone `jellyfin`, `jellyfin-web` and `jellyfin-plugi
                 "type": "shell",
                 "command": "cp",
                 "args": [
-                "./${config:pluginName}/bin/Debug/net8.0/publish/*",
+                "./${config:pluginName}/bin/Debug/net11.0/publish/*",
                 "${config:jellyfinDataDir}/plugins/${config:pluginName}/"
                 ]
 
@@ -408,7 +408,7 @@ This example expects you to clone `jellyfin`, `jellyfin-web` and `jellyfin-plugi
                 "type": "shell",
                 "command": "cp",
                 "args": [
-                "./${config:pluginName}/bin/Debug/net8.0/publish/*",
+                "./${config:pluginName}/bin/Debug/net11.0/publish/*",
                 "${config:jellyfinDataDir}/plugins/${config:pluginName}/"
                 ]
             },
